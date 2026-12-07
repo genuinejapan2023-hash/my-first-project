@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>軟式内野手グラブ オーダー</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Yellowtail&display=swap">
+<style>
+/* VOICE: 工房のカウンターで職人と相談しながら決める、楽しく実用的なオーダー体験
+   IDEA: グラブ工房のオーダーシート（仕様書）と、内野の土の色
+   PICTURE: 色がその場で変わる大きなグラブの絵（捕球面／背面を切替）
+   COLOUR and TYPE: 内野の土色 #c4663a が主役、墨色の文字、ミント #3fc7a4 を差し色。Zen Kaku Gothic New + Outfit
+   LAYOUT: 上に土色の帯とタイトル、左にグラブ（PCでは追従）、右に仕様の選択、最後に仕様書 */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121417);--ink:light-dark(#1b1d22,#eef0f2);--sub:light-dark(#5d6168,#a6abb3);
+--clay:light-dark(#c4663a,#a9532c);--clayInk:#fff8f2;--card:light-dark(#f4f2ef,#1c1f24);--line:light-dark(#e2ddd6,#2c3038);
+--mint:light-dark(#1f9f80,#3fc7a4);--stage:light-dark(#efe7de,#1a1d22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(22px,3.4vw,48px) max(5vw,16px)}
+header.band{background:var(--clay);color:var(--clayInk);padding-bottom:clamp(20px,3vw,36px)}
+header .in,main,.spec .in{max-width:1240px;margin:0 auto}
+.brand{font:800 15px/1 Outfit,sans-serif;letter-spacing:.06em;opacity:.9}
+h1{font-size:clamp(28px,4.4vw,46px);line-height:1.1;margin:.35em 0 .25em;font-weight:900;text-wrap:balance}
+header p{margin:0;max-width:60ch;opacity:.92}
+main{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);padding:clamp(20px,3vw,40px) max(5vw,16px)}
+.stage{position:sticky;top:12px;align-self:start;background:var(--stage);border-radius:22px;padding:14px 14px 18px}
+.views{display:flex;gap:6px;justify-content:center}
+.fig{position:relative;aspect-ratio:440/450;width:100%;max-width:560px;margin:4px auto 0}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.fig [data-part]{cursor:pointer}
+.cap{text-align:center;color:var(--sub);font-size:14px;margin:4px 0 0}
+.now{display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:center;margin-top:10px;font-size:13px}
+.now span{display:inline-flex;align-items:center;gap:5px}.now i{width:13px;height:13px;border-radius:50%;border:1px solid #0003;display:inline-block}
+h2{font-size:22px;line-height:1.2;margin:0 0 12px;font-weight:900}
+h3{font-size:16px;margin:18px 0 8px;font-weight:700}
+section+section{margin-top:30px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+button,.chip{font:inherit;color:inherit}
+.chip{min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-size:15px;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip:focus-visible,.sw:focus-visible,.pre:focus-visible,input:focus-visible,.btn:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+.presets{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.pre{border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:10px;text-align:left;cursor:pointer;min-height:44px}
+.pre b{display:block;font-size:15px}.pre small{color:var(--sub);font-size:13px}
+.pre .bar{display:flex;height:14px;border-radius:7px;overflow:hidden;margin-bottom:7px}.pre .bar i{flex:1}
+.parts{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x proximity}
+.parts .chip{flex:none;display:inline-flex;align-items:center;gap:7px}
+.parts .chip i{width:16px;height:16px;border-radius:50%;border:1px solid #0004}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px;margin-top:10px}
+.sw{position:relative;border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:6px 4px 6px;cursor:pointer;text-align:center;font-size:13px;line-height:1.3;min-height:44px}
+.sw i{display:block;height:38px;border-radius:8px;margin-bottom:5px;border:1px solid #0002}
+.sw[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink) inset}
+.sw em{position:absolute;top:2px;right:2px;font-style:normal;font-size:10.5px;background:var(--mint);color:#fff;border-radius:6px;padding:0 5px;line-height:17px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+input[type=text]{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);width:min(100%,280px)}
+.note{font-size:14px;color:var(--sub);margin:8px 0 0}
+.spec{background:var(--card);border-top:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;max-width:760px;font-size:15px}
+td,th{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{width:9em;font-weight:700;color:var(--sub)}
+td i{display:inline-block;width:14px;height:14px;border-radius:50%;border:1px solid #0003;vertical-align:-2px;margin-right:6px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 6px}
+.btn{min-height:44px;padding:9px 18px;border-radius:12px;border:1.5px solid var(--ink);background:transparent;cursor:pointer;font-weight:700;font-size:15px}
+.btn.main{background:var(--clay);border-color:var(--clay);color:var(--clayInk)}
+.btn:disabled{opacity:.4;cursor:default}
+#msg{min-height:1.6em;color:var(--mint);font-weight:700;font-size:14px}
+.fine{font-size:13px;color:var(--sub);max-width:760px}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}.stage{position:relative;top:0}}
+@media(prefers-reduced-motion:no-preference){.fig svg .tint{transition:fill .25s,stroke .25s}}
+</style>
+</head>
+<body>
+<header class="band"><div class="in">
+  <div class="brand">GENUINE ORDER</div>
+  <h1>軟式 内野手用グラブ オーダーシミュレーター</h1>
+  <p>トレンドカラーから選ぶか、パーツごとに色を決めてください。グラブの絵をタップすると、そのパーツの色を選べます。</p>
+</div></header>
+
+<main>
+  <div class="stage">
+    <div class="views" role="group" aria-label="表示の切り替え">
+      <button class="chip" data-view="palm">捕球面</button>
+      <button class="chip" data-view="back">背面</button>
+    </div>
+    <div class="fig"><svg id="glove" viewBox="0 50 440 450" role="img" aria-label="グラブのプレビュー"></svg></div>
+    <p class="cap" id="cap"></p>
+    <div class="now" id="now"></div>
+  </div>
+
+  <div>
+    <section>
+      <h2>トレンド配色から選ぶ</h2>
+      <div class="presets" id="presets"></div>
+    </section>
+
+    <section>
+      <h2>パーツの色</h2>
+      <div class="parts" id="parts" role="group" aria-label="パーツ"></div>
+      <div class="grid" id="grid"></div>
+      <p class="note"><em style="font-style:normal;background:var(--mint);color:#fff;border-radius:6px;padding:0 6px;font-size:12px">人気</em> はいま人気のくすみ系・パステル系カラーです。</p>
+    </section>
+
+    <section>
+      <h2>基本の仕様</h2>
+      <h3>守るポジション</h3><div class="chips" data-opt="pos"></div>
+      <h3>サイズ</h3><div class="chips" data-opt="size"></div>
+      <h3>ウェブの形</h3><div class="chips" data-opt="web"></div>
+      <h3>手口（手を入れる所）</h3><div class="chips" data-opt="mouth"></div>
+      <h3>人差し指の指当て</h3><div class="chips" data-opt="pad"></div>
+      <h3>型付け</h3><div class="chips" data-opt="shape"></div>
+    </section>
+
+    <section>
+      <h2>刺繍</h2>
+      <div class="row">
+        <input type="text" id="emb" maxlength="12" aria-label="刺繍の文字（12文字まで）" placeholder="名前・背番号など">
+        <div class="chips" data-opt="font"></div>
+      </div>
+      <p class="note">親指の背面に入ります。12文字まで。糸の色は「パーツの色」の「刺繍糸」で選べます。</p>
+    </section>
+  </div>
+</main>
+
+<section class="spec band"><div class="in">
+  <h2>オーダー仕様書</h2>
+  <table id="spec"></table>
+  <div class="btns">
+    <button class="btn main" id="copy">仕様をコピー</button>
+    <button class="btn" id="undo" disabled>ひとつ戻す</button>
+    <button class="btn" id="rand">おまかせ配色</button>
+    <button class="btn" id="reset">最初に戻す</button>
+  </div>
+  <div id="msg" aria-live="polite"></div>
+  <p class="fine">軟式用（M号球）を想定した仕様です。野手用グラブの色は投手ほど制限されませんが、大会や連盟によって色の決まりがある場合があります。ご注文前にご確認ください。色は画面での見え方のため、実際の革の色とは少し違って見えます。</p>
+</div></section>
+
+<script>
+{
+const COLORS=[
+ ['black','ブラック','#1c1c1e'],['navy','ネイビー','#1f2a44'],['brown','ブラウン','#6b3f22'],['camel','キャメル','#a0612f'],
+ ['tan','タン','#b9783f'],['blonde','ブロンド','#d9a35b'],['orange','オレンジ','#ef8a26'],['redorange','レッドオレンジ','#e0532a'],
+ ['red','レッド','#c4202d'],['yellow','イエロー','#f1c232'],['green','グリーン','#2d7a4e'],['white','ホワイト','#f2f0ea'],
+ ['mint','ミントグリーン','#8fd6c0',1],['lavender','ラベンダー','#b7a3db',1],['smokypink','スモーキーピンク','#d49b9b',1],
+ ['sand','サンドベージュ','#d8c4a2',1],['sky','ペールスカイ','#9fcbea',1],['sage','セージ','#a9b89a',1],['greige','グレージュ','#a69c91',1],
+ ['olive','くすみオリーブ','#7f7a4f',1],['gray','グレー','#8e9095'],['gold','ゴールド','#c9a54a',0,1],['silver','シルバー','#b9bdc3',0,1]
+];
+const CM=Object.fromEntries(COLORS.map(([id,n,h,t,th])=>[id,{id,n,h,t,th}]));
+const PARTS=[['palm','捕球面'],['back','背面'],['tp','親指・小指'],['webc','ウェブ'],['welt','ハミダシ'],['bind','ヘリ革'],['lace','紐'],['stitch','ステッチ'],['label','ラベル'],['emb','刺繍糸']];
+const THREAD=new Set(['lace','stitch','emb']);
+const OPTS={
+ pos:['二遊間（セカンド・ショート）','三塁（サード）','オールラウンド'],
+ size:['10.75インチ','11.0インチ','11.25インチ','11.5インチ'],
+ web:['クロス','H','十字','横T','ネット'],
+ mouth:['通常','ベルト'],
+ pad:['あり','なし'],
+ shape:['なし','湯もみ型付け','スチーム型付け'],
+ font:['ブロック体','筆記体']
+};
+const PRESETS=[
+ {n:'ミントソーダ',d:'ミント×ホワイト',c:{palm:'blonde',back:'mint',tp:'white',webc:'mint',welt:'white',bind:'white',lace:'white',stitch:'mint',label:'white',emb:'mint'}},
+ {n:'ラベンダーモカ',d:'ラベンダー×モカ',c:{palm:'camel',back:'lavender',tp:'lavender',webc:'camel',welt:'white',bind:'camel',lace:'lavender',stitch:'white',label:'camel',emb:'white'}},
+ {n:'くすみピンク',d:'スモーキーピンク×グレージュ',c:{palm:'greige',back:'smokypink',tp:'greige',webc:'smokypink',welt:'white',bind:'greige',lace:'smokypink',stitch:'white',label:'white',emb:'smokypink'}},
+ {n:'サンドストーン',d:'サンド×セージ',c:{palm:'sand',back:'sand',tp:'sage',webc:'sage',welt:'sage',bind:'sage',lace:'sand',stitch:'white',label:'sage',emb:'white'}},
+ {n:'サンセット',d:'オレンジ×ブラック',c:{palm:'orange',back:'orange',tp:'black',webc:'black',welt:'black',bind:'black',lace:'black',stitch:'black',label:'black',emb:'orange'}},
+ {n:'スカイライン',d:'ペールスカイ×ネイビー',c:{palm:'tan',back:'sky',tp:'navy',webc:'navy',welt:'white',bind:'navy',lace:'sky',stitch:'white',label:'navy',emb:'sky'}},
+ {n:'オールブラック',d:'ブラック×ゴールド',c:{palm:'black',back:'black',tp:'black',webc:'black',welt:'black',bind:'black',lace:'black',stitch:'gold',label:'black',emb:'gold'}},
+ {n:'クラシック',d:'ブロンド×タン',c:{palm:'blonde',back:'blonde',tp:'tan',webc:'tan',welt:'tan',bind:'brown',lace:'tan',stitch:'brown',label:'brown',emb:'white'}}
+];
+const DEF={view:'palm',part:'back',pos:OPTS.pos[0],size:'11.25インチ',web:'クロス',mouth:'通常',pad:'あり',shape:'湯もみ型付け',font:'ブロック体',embText:'GENUINE',...PRESETS[0].c};
+const KEY='genuine-glove-v1';
+let S={...DEF};try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v)S={...DEF,...v}}catch(e){}
+const hist=[];
+const $=q=>document.querySelector(q);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hx=k=>CM[S[k]].h;
+function shade(h,a){const n=parseInt(h.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;const t=a<0?0:255,p=Math.abs(a);r=Math.round(r+(t-r)*p);g=Math.round(g+(t-g)*p);b=Math.round(b+(t-b)*p);return'#'+((1<<24)|(r<<16)|(g<<8)|b).toString(16).slice(1)}
+function lum(h){const n=parseInt(h.slice(1),16);return(.299*(n>>16)+.587*(n>>8&255)+.114*(n&255))/255}
+
+const PIV='215 400';
+const FING=[{x:272,y:104,h:236,r:10,i:3},{x:228,y:70,h:265,r:4,i:2},{x:180,y:62,h:275,r:-4,i:1},{x:128,y:92,h:250,r:-14,i:0}];
+function finger(f,fill,part){
+  const {x,y,h,r}=f;
+  return `<g transform="rotate(${r} ${PIV})" data-part="${part}">
+  <rect class="tint" x="${x}" y="${y}" width="50" height="${h}" rx="25" fill="${fill}" stroke="${hx('welt')}" stroke-width="8"/>
+  <rect x="${x}" y="${y}" width="50" height="${h}" rx="25" fill="url(#sheen)" pointer-events="none"/>
+  <rect class="tint" x="${x+8}" y="${y+8}" width="34" height="${h-16}" rx="17" fill="none" stroke="${hx('stitch')}" stroke-width="1.6" stroke-dasharray="3 4"/>
+  <path class="tint" d="M${x+5},${y+24} A21 21 0 0 1 ${x+45},${y+24}" fill="none" stroke="${hx('lace')}" stroke-width="5" stroke-dasharray="5 5" stroke-linecap="round"/>
+  </g>`;
+}
+function web(){
+  const c=hx('webc'),d=shade(c,-.38),L=hx('lace'),poly='M64,116 L120,338 L60,290 Q18,205 64,116 Z';
+  const ln=(a,b,cc,d2,w,w2)=>`<line x1="${a}" y1="${b}" x2="${cc}" y2="${d2}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/><line x1="${a}" y1="${b}" x2="${cc}" y2="${d2}" stroke="${L}" stroke-width="${w2||3}" stroke-dasharray="4 7"/>`;
+  const T={
+    'クロス':ln(40,140,118,335,22)+ln(96,160,30,300,22),
+    'H':ln(30,228,104,240,22),
+    '十字':ln(52,132,86,345,20)+ln(28,222,100,236,20),
+    '横T':ln(28,168,84,176,24)+ln(60,176,92,345,20),
+    'ネット':[150,185,220,255,290,325].map(y=>ln(20,y,120,y+12,7,2)).join('')+[45,70,95].map(x=>ln(x,120,x+12,360,7,2)).join('')
+  }[S.web];
+  return `<g data-part="webc"><clipPath id="wc"><path d="${poly}"/></clipPath>
+  <path d="${poly}" fill="${d}"/><g clip-path="url(#wc)">${T}<path d="${poly}" fill="none" stroke="${c}" stroke-width="16"/></g>
+  <path d="${poly}" fill="none" stroke="${L}" stroke-width="4" stroke-dasharray="5 6" stroke-linecap="round" pointer-events="none"/></g>`;
+}
+function hand(palm){
+  const base=palm?hx('palm'):hx('back');
+  let o=`<path class="tint" data-part="${palm?'palm':'back'}" d="M96,330 Q104,470 220,480 Q336,470 342,330 Z" fill="${base}" stroke="${hx('welt')}" stroke-width="6"/>`;
+  o+=finger({x:150,y:200,h:180,r:-48},palm?hx('palm'):hx('tp'),palm?'palm':'tp');
+  for(const f of FING){const isP=f.i===3;o+=finger(f,palm?hx('palm'):isP?hx('tp'):hx('back'),palm?'palm':isP?'tp':'back')}
+  o+=web();
+  if(!palm&&S.pad==='あり'){o+=`<g transform="rotate(-14 ${PIV})" data-part="back"><rect x="134" y="262" width="38" height="56" rx="14" fill="${shade(hx('back'),-.12)}" stroke="${hx('stitch')}" stroke-width="1.6" stroke-dasharray="3 3"/></g>`}
+  return o;
+}
+function render(){
+  const palm=S.view==='palm',P=hx('palm');
+  let o=`<defs><linearGradient id="sheen" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></linearGradient>
+  <radialGradient id="pocket" cx=".5" cy=".55" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+  <filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-opacity=".22"/></filter></defs>
+  <ellipse cx="220" cy="492" rx="150" ry="10" fill="#000" opacity=".12"/>
+  <g filter="url(#sh)">`;
+  o+=palm?`<g>${hand(true)}</g>`:`<g transform="translate(440,0) scale(-1,1)">${hand(false)}</g>`;
+  if(palm){
+    o+=`<ellipse cx="205" cy="300" rx="125" ry="150" fill="url(#pocket)" pointer-events="none"/>
+    <path d="M108,420 Q118,468 220,474 Q322,468 332,420" fill="none" stroke="${hx('lace')}" stroke-width="4" stroke-dasharray="6 6" stroke-linecap="round"/>
+    <text x="220" y="448" text-anchor="middle" font-family="Outfit" font-weight="800" font-size="15" letter-spacing="2" fill="${shade(P,lum(P)>.5?-.35:.3)}">GENUINE</text>`;
+  }else{
+    const B=hx('back');
+    o+=`<ellipse cx="220" cy="476" rx="100" ry="13" fill="#000" opacity=".45"/>`;
+    if(S.mouth==='ベルト')o+=`<g data-part="back"><path class="tint" d="M110,404 L330,404 L334,448 L106,448 Z" fill="${shade(B,-.1)}" stroke="${hx('welt')}" stroke-width="3"/><path d="M116,412 L324,412 M114,440 L326,440" stroke="${hx('stitch')}" stroke-width="1.6" stroke-dasharray="3 4"/><circle cx="306" cy="426" r="7" fill="#c9cdd2" stroke="#7a7f86"/></g>`;
+    const Lb=hx('label');
+    o+=`<g data-part="label"><rect class="tint" x="176" y="${S.mouth==='ベルト'?412:410}" width="88" height="28" rx="6" fill="${Lb}" stroke="${shade(Lb,-.25)}"/><text x="220" y="${S.mouth==='ベルト'?431:429}" text-anchor="middle" font-family="Outfit" font-weight="800" font-size="13" letter-spacing="1.5" fill="${lum(Lb)>.55?'#1b1d22':'#fff'}">GENUINE</text></g>`;
+    const t=S.embText.trim();
+    if(t){const fs=Math.max(10,Math.min(21,150/[...t].length)),scr=S.font==='筆記体';
+      o+=`<text data-part="emb" x="334" y="356" transform="rotate(-42 334 356)" text-anchor="middle" dominant-baseline="middle" font-family="${scr?'Yellowtail,cursive':'Outfit,Zen Kaku Gothic New,sans-serif'}" font-weight="${scr?400:800}" font-size="${scr?fs*1.25:fs}" fill="${hx('emb')}" stroke="${shade(hx('emb'),-.4)}" stroke-width=".5">${esc(t)}</text>`}
+    // 紐（背面の手首ライン）
+    o+=`<path d="M104,402 Q220,388 336,402" fill="none" stroke="${hx('lace')}" stroke-width="4" stroke-dasharray="6 6" stroke-linecap="round"/>`;
+  }
+  o+=`<path class="tint" data-part="bind" d="M98,404 Q108,478 220,488 Q332,478 340,404" fill="none" stroke="${hx('bind')}" stroke-width="16" stroke-linecap="round"/>
+  <path d="M104,412 Q114,474 220,482 Q326,474 334,412" fill="none" stroke="${hx('stitch')}" stroke-width="1.4" stroke-dasharray="3 4" pointer-events="none"/></g>`;
+  $('#glove').innerHTML=o;
+  $('#cap').textContent=(palm?'捕球面':'背面')+'｜'+S.web+'ウェブ・'+S.size;
+  $('#now').innerHTML=PARTS.slice(0,4).map(([k,n])=>`<span><i style="background:${hx(k)}"></i>${n}：${CM[S[k]].n}</span>`).join('');
+  document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===S.view));
+  renderParts();renderOpts();renderSpec();
+  $('#undo').disabled=!hist.length;
+  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+}
+function renderParts(){
+  $('#parts').innerHTML=PARTS.map(([k,n])=>`<button class="chip" data-p="${k}" aria-pressed="${S.part===k}"><i style="background:${hx(k)}"></i>${n}</button>`).join('');
+  const list=COLORS.filter(c=>!c[4]||THREAD.has(S.part));
+  $('#grid').innerHTML=list.map(([id,n,h,t])=>`<button class="sw" data-c="${id}" aria-pressed="${S[S.part]===id}"><i style="background:${h}"></i>${n}${t?'<em>人気</em>':''}</button>`).join('');
+}
+function renderOpts(){
+  document.querySelectorAll('[data-opt]').forEach(el=>{const k=el.dataset.opt;el.innerHTML=OPTS[k].map(v=>`<button class="chip" data-k="${k}" data-v="${esc(v)}" aria-pressed="${S[k]===v}">${esc(v)}</button>`).join('')});
+}
+function specRows(){
+  return [['ブランド','GENUINE'],['用途','軟式・内野手用'],['ポジション',S.pos],['サイズ',S.size],['ウェブ',S.web],['手口',S.mouth],['指当て',S.pad],['型付け',S.shape],
+    ...PARTS.map(([k,n])=>[n,CM[S[k]].n,hx(k)]),['刺繍',S.embText.trim()?`「${S.embText.trim()}」（${S.font}）`:'なし']];
+}
+function renderSpec(){
+  $('#spec').innerHTML=specRows().map(([a,b,c])=>`<tr><th>${a}</th><td>${c?`<i style="background:${c}"></i>`:''}${esc(b)}</td></tr>`).join('');
+}
+function set(patch){hist.push(JSON.stringify(S));if(hist.length>50)hist.shift();Object.assign(S,patch);render()}
+const msg=t=>{$('#msg').textContent=t;clearTimeout(msg.t);msg.t=setTimeout(()=>$('#msg').textContent='',2600)};
+
+$('#presets').innerHTML=PRESETS.map((p,i)=>`<button class="pre" data-pre="${i}"><span class="bar">${['palm','back','tp','webc','lace'].map(k=>`<i style="background:${CM[p.c[k]].h}"></i>`).join('')}</span><b>${p.n}</b><small>${p.d}</small></button>`).join('');
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button,[data-part]');if(!t)return;
+  if(t.dataset.view)set({view:t.dataset.view});
+  else if(t.dataset.pre)set({...PRESETS[t.dataset.pre].c});
+  else if(t.dataset.p)set({part:t.dataset.p});
+  else if(t.dataset.c)set({[S.part]:t.dataset.c});
+  else if(t.dataset.k)set({[t.dataset.k]:t.dataset.v});
+  else if(t.dataset.part){set({part:t.dataset.part});document.querySelector(`[data-p="${t.dataset.part}"]`)?.scrollIntoView({block:'nearest',inline:'center'});if(innerWidth<=860)$('#parts').scrollIntoView({behavior:'smooth',block:'start'})}
+});
+$('#emb').value=S.embText;
+let embT;$('#emb').addEventListener('input',e=>{clearTimeout(embT);const v=e.target.value;embT=setTimeout(()=>set({embText:v,view:'back'}),250)});
+$('#undo').addEventListener('click',()=>{if(!hist.length)return;S=JSON.parse(hist.pop());$('#emb').value=S.embText;render();msg('ひとつ前に戻しました')});
+$('#reset').addEventListener('click',()=>{set({...DEF});$('#emb').value=S.embText;msg('最初の状態に戻しました（「ひとつ戻す」で取り消せます）')});
+$('#rand').addEventListener('click',()=>{
+  const trend=COLORS.filter(c=>c[3]),leather=COLORS.filter(c=>!c[4]),pick=a=>a[Math.floor(Math.random()*a.length)][0];
+  const main=pick(trend),sub=pick(leather.filter(c=>c[0]!==main)),acc=pick([['white'],['black'],['tan'],['camel'],[main]]);
+  set({palm:pick([['blonde'],['tan'],['camel'],['black'],[sub]]),back:main,tp:sub,webc:pick([[main],[sub]]),welt:acc,bind:sub,lace:pick([[main],[sub],['white']]),stitch:acc==='white'?'black':'white',label:sub,emb:acc});
+  msg('おまかせ配色にしました');
+});
+$('#copy').addEventListener('click',async()=>{
+  const txt='【GENUINE オーダー仕様書】\n'+specRows().map(([a,b])=>`${a}：${b}`).join('\n');
+  try{await navigator.clipboard.writeText(txt);msg('仕様をコピーしました。注文フォームやLINEに貼り付けできます')}
+  catch(e){msg('コピーできませんでした。表を長押し（右クリック）でコピーしてください')}
+});
+render();
+}
+</script>
+</body>
+</html>
